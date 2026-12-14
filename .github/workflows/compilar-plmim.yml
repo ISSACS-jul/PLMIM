@@ -1,0 +1,161 @@
+name: Compilar PLMIM (Windows y Linux)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  verificar:
+    name: Verificar tipos, lint y pruebas
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Chequeo de tipos (TypeScript)
+        run: npx tsc --noEmit
+
+      - name: Linter (ESLint)
+        run: npm run lint
+
+      - name: Pruebas unitarias (Vitest)
+        run: npm test
+
+  compilar-windows:
+    name: Windows portátil (PLMIM.exe)
+    needs: verificar
+    runs-on: windows-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Configurar Rust estable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Caché de compilación Rust
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: Instalar dependencias de Node
+        run: npm ci
+
+      - name: Compilar ejecutable portátil con Tauri
+        run: npx --yes @tauri-apps/cli@2 build --no-bundle
+
+      - name: Renombrar a PLMIM.exe
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path artefactos | Out-Null
+          Copy-Item "src-tauri/target/release/plmim.exe" "artefactos/PLMIM.exe"
+
+      - name: Subir artefacto PLMIM.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: PLMIM-windows-exe
+          path: artefactos/PLMIM.exe
+          if-no-files-found: error
+
+  compilar-linux:
+    name: Linux AppImage (PLMIM.AppImage)
+    needs: verificar
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar dependencias del sistema para Tauri v2
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            libssl-dev \
+            build-essential \
+            curl \
+            wget \
+            file \
+            libxdo-dev \
+            libfuse2
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Configurar Rust estable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Caché de compilación Rust
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: Instalar dependencias de Node
+        run: npm ci
+
+      - name: Compilar AppImage con Tauri
+        run: npx --yes @tauri-apps/cli@2 build --bundles appimage
+
+      - name: Renombrar a PLMIM.AppImage
+        run: |
+          mkdir -p artefactos
+          APPIMAGE_PATH=$(find src-tauri/target/release/bundle/appimage -maxdepth 1 -name '*.AppImage' | head -n 1)
+          test -n "$APPIMAGE_PATH"
+          cp "$APPIMAGE_PATH" artefactos/PLMIM.AppImage
+          chmod +x artefactos/PLMIM.AppImage
+
+      - name: Subir artefacto PLMIM.AppImage
+        uses: actions/upload-artifact@v4
+        with:
+          name: PLMIM-linux-appimage
+          path: artefactos/PLMIM.AppImage
+          if-no-files-found: error
+
+  publicar-release:
+    name: Publicar Release con PLMIM.exe y PLMIM.AppImage
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [compilar-windows, compilar-linux]
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Descargar PLMIM.exe
+        uses: actions/download-artifact@v4
+        with:
+          name: PLMIM-windows-exe
+          path: artefactos
+
+      - name: Descargar PLMIM.AppImage
+        uses: actions/download-artifact@v4
+        with:
+          name: PLMIM-linux-appimage
+          path: artefactos
+
+      - name: Crear o actualizar Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artefactos/PLMIM.exe
+            artefactos/PLMIM.AppImage

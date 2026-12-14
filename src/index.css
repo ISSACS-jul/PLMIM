@@ -1,0 +1,252 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+:root[data-tema='guayacan-noche'] {
+  color-scheme: dark;
+  --color-fondo: #141b2d;
+  --color-fondo-gradiente: radial-gradient(circle at 38% 46%, #24314f 0%, #192238 48%, #111828 100%);
+  --color-superficie: #1d263b;
+  --color-superficie-alfa: rgba(29, 38, 59, 0.88);
+  --color-elevado: #27324d;
+  --color-borde: #364466;
+  --color-texto: #f5f1e6;
+  --color-texto-suave: #b4bfd6;
+  --color-acento: #f8d86b;
+  --color-acento-suave: rgba(248, 216, 107, 0.16);
+  --color-acento-texto: #1e2433;
+  --color-botanico: #a5d8b8;
+  --color-cielo: #9cd4ec;
+  --color-lavanda: #c8bef2;
+  --color-rosa: #f5b8c6;
+  --color-orbita-1: rgba(156, 212, 236, 0.42);
+  --color-orbita-2: rgba(165, 216, 184, 0.4);
+  --color-orbita-3: rgba(245, 184, 198, 0.36);
+  --color-nodo-fondo: #182034;
+  --color-sombra: 0 18px 42px -18px rgba(5, 9, 20, 0.65);
+}
+
+:root[data-tema='bosque-pastel'] {
+  color-scheme: light;
+  --color-fondo: #f5f1e6;
+  --color-fondo-gradiente: radial-gradient(circle at 35% 42%, #fffcf3 0%, #f3eee0 52%, #e9e4d3 100%);
+  --color-superficie: #fffdf8;
+  --color-superficie-alfa: rgba(255, 253, 248, 0.9);
+  --color-elevado: #efeadd;
+  --color-borde: #d5ccb7;
+  --color-texto: #24332c;
+  --color-texto-suave: #5a6b62;
+  --color-acento: #e8b94c;
+  --color-acento-suave: rgba(232, 185, 76, 0.2);
+  --color-acento-texto: #2d2410;
+  --color-botanico: #4d8f6b;
+  --color-cielo: #4d89ad;
+  --color-lavanda: #7564ad;
+  --color-rosa: #c26a80;
+  --color-orbita-1: rgba(77, 137, 173, 0.36);
+  --color-orbita-2: rgba(77, 143, 107, 0.38);
+  --color-orbita-3: rgba(194, 106, 128, 0.34);
+  --color-nodo-fondo: #fffcf5;
+  --color-sombra: 0 16px 34px -18px rgba(52, 64, 52, 0.22);
+}
+
+:root[data-tema='lavanda-alba'] {
+  color-scheme: light;
+  --color-fondo: #f3eff8;
+  --color-fondo-gradiente: radial-gradient(circle at 36% 44%, #fefcff 0%, #f1ecf7 50%, #e7dff2 100%);
+  --color-superficie: #fdfbff;
+  --color-superficie-alfa: rgba(253, 251, 255, 0.9);
+  --color-elevado: #ece5f5;
+  --color-borde: #d2c6e2;
+  --color-texto: #2c2640;
+  --color-texto-suave: #655d7e;
+  --color-acento: #e0ad4f;
+  --color-acento-suave: rgba(224, 173, 79, 0.2);
+  --color-acento-texto: #2e2412;
+  --color-botanico: #5e9678;
+  --color-cielo: #558bb3;
+  --color-lavanda: #826ec2;
+  --color-rosa: #c6728c;
+  --color-orbita-1: rgba(85, 139, 179, 0.36);
+  --color-orbita-2: rgba(130, 110, 194, 0.36);
+  --color-orbita-3: rgba(198, 114, 140, 0.34);
+  --color-nodo-fondo: #fcfaff;
+  --color-sombra: 0 16px 34px -18px rgba(68, 56, 98, 0.2);
+}
+
+:root[data-tema='salvia-bruma'] {
+  color-scheme: dark;
+  --color-fondo: #15211f;
+  --color-fondo-gradiente: radial-gradient(circle at 38% 46%, #243935 0%, #182724 50%, #111b19 100%);
+  --color-superficie: #1e2f2b;
+  --color-superficie-alfa: rgba(30, 47, 43, 0.9);
+  --color-elevado: #293e39;
+  --color-borde: #3a544e;
+  --color-texto: #eef4f1;
+  --color-texto-suave: #a9c2ba;
+  --color-acento: #f4cf6a;
+  --color-acento-suave: rgba(244, 207, 106, 0.16);
+  --color-acento-texto: #1e261f;
+  --color-botanico: #9bd6c4;
+  --color-cielo: #9ad2e6;
+  --color-lavanda: #c6bded;
+  --color-rosa: #f2b7c3;
+  --color-orbita-1: rgba(154, 210, 230, 0.42);
+  --color-orbita-2: rgba(155, 214, 196, 0.4);
+  --color-orbita-3: rgba(242, 183, 195, 0.36);
+  --color-nodo-fondo: #172522;
+  --color-sombra: 0 18px 42px -18px rgba(6, 14, 12, 0.65);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-fondo-gradiente);
+  color: var(--color-texto);
+  transition: background 320ms ease, color 220ms ease;
+}
+
+.superficie-cristal {
+  background-color: var(--color-superficie-alfa);
+  backdrop-filter: blur(12px);
+}
+
+.campo-plmim {
+  width: 100%;
+  border-radius: 0.65rem;
+  border: 1px solid var(--color-borde);
+  background-color: var(--color-fondo);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  color: var(--color-texto);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.campo-plmim::placeholder {
+  color: var(--color-texto-suave);
+  opacity: 0.72;
+}
+
+.campo-plmim:focus {
+  outline: none;
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 3px var(--color-acento-suave);
+}
+
+@keyframes entradaSuave {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes respirarSuave {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes flotarPolen {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+    opacity: 0.65;
+  }
+}
+
+@keyframes deslizarDerecha {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animar-entrada {
+  animation: entradaSuave 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animar-panel {
+  animation: deslizarDerecha 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animar-respirar {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: respirarSuave 4.8s ease-in-out infinite;
+}
+
+.animar-polen {
+  animation: flotarPolen 6.5s ease-in-out infinite;
+}
+
+.nodo-botanico {
+  transition: filter 220ms ease, opacity 220ms ease;
+}
+
+.nodo-botanico:hover {
+  filter: drop-shadow(0 0 10px rgba(248, 216, 107, 0.38));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animar-entrada,
+  .animar-respirar,
+  .animar-polen {
+    animation: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-borde);
+  border-radius: 9999px;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-area {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
