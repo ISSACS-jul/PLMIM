@@ -99,7 +99,7 @@ export function OpcionesDrawer({
       onClick={onCerrar}
     >
       <aside
-        className="animar-panel flex h-full w-full max-w-xl flex-col border-l border-tema-borde bg-tema-superficie shadow-2xl"
+        className="mim-ajustes mim-cajon animar-panel flex h-full w-full max-w-xl flex-col border-l border-tema-borde bg-tema-superficie shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3 border-b border-tema-borde px-6 py-5">
@@ -122,7 +122,7 @@ export function OpcionesDrawer({
         </div>
 
         <div className="flex-1 space-y-5 overflow-y-auto px-6 py-5">
-          <section className="rounded-2xl border border-tema-borde bg-tema-fondo/55 p-4">
+          <section className="mim-seccion rounded-2xl border border-tema-borde bg-tema-fondo/55 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-tema-texto">
                 <Palette className="h-4 w-4 text-tema-acento" />
@@ -207,7 +207,7 @@ export function OpcionesDrawer({
             </div>
           </section>
 
-          <section className="rounded-2xl border border-tema-borde bg-tema-fondo/55 p-4">
+          <section className="mim-seccion rounded-2xl border border-tema-borde bg-tema-fondo/55 p-4">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-tema-texto">
               <Download className="h-4 w-4 text-tema-cielo" />
               2. Importar y exportar planeaciones

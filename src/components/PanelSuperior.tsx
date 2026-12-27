@@ -44,7 +44,7 @@ export function PanelSuperior({
         : 'critico';
 
   return (
-    <header className="no-print superficie-cristal sticky top-0 z-30 border-b border-tema-borde px-4 py-2.5">
+    <header className="mim-barra no-print superficie-cristal sticky top-0 z-30 border-b border-tema-borde px-4 py-2.5">
       <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-2.5">
         <div className="flex min-w-0 items-center gap-3">
           {enEditor ? (
@@ -57,16 +57,10 @@ export function PanelSuperior({
               Planeaciones
             </button>
           ) : (
-            <div className="flex items-center gap-2.5">
-              <LogoPlmim className="h-9 w-9 shrink-0 drop-shadow-sm" />
-              <div>
-                <h1 className="text-sm font-bold leading-tight tracking-wide text-tema-texto">
-                  PLMIM
-                </h1>
-                <p className="text-[10px] leading-tight text-tema-suave">
-                  Jardín Orbital · Suite MIM
-                </p>
-              </div>
+            <div className="mim-id">
+              <LogoPlmim className="mim-logo" />
+              <strong>PLMIM</strong>
+              <span>/ Mis planeaciones</span>
             </div>
           )}
 

@@ -35,6 +35,7 @@ import {
   type PreferenciasApp,
 } from './services/preferenciasService';
 import type { PlaneacionOrbital, SeleccionNodo } from './types/planeacion';
+import { instalarPulsacionLargaEliminar } from './utils/pulsacionLarga';
 
 interface NotificacionToast {
   mensaje: string;
@@ -60,6 +61,8 @@ export function App() {
   useEffect(() => {
     guardarBiblioteca(planeaciones);
   }, [planeaciones]);
+
+  useEffect(() => instalarPulsacionLargaEliminar(), []);
 
   const planeacionActiva = useMemo(
     () => (activaId ? planeaciones.find((p) => p.id === activaId) ?? null : null),
@@ -198,6 +201,7 @@ export function App() {
             onCambiarDua={(c) => actualizarActiva((p) => actualizarDua(p, c))}
             onCambiarContingencia={(c) => actualizarActiva((p) => actualizarContingencia(p, c))}
             onCambiarPlaneta={(id, c) => actualizarActiva((p) => actualizarPlaneta(p, id, c))}
+            onSeleccionarPlaneta={(planetaId) => setSeleccion({ tipo: 'planeta', planetaId })}
             onReordenarPlaneta={(id, dir) => actualizarActiva((p) => reordenarPlaneta(p, id, dir))}
             onEliminarPlaneta={manejarEliminarPlaneta}
           />

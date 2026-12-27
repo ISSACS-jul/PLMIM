@@ -41,3 +41,27 @@
 - Cambios: `README.md`, `LICENSE` y `docs/02-MAPA-DE-ARCHIVOS.md`.
 - Verificación: Documentación creada sin cambios en código fuente.
 - Pendiente: Confirmar si desea eliminar `.tmp/contexto.md`.
+
+
+### 2026-12-27 14:46
+- Modelo: Gemini Helium (Medium)
+- Tarea: Adaptar la estética UI de PLMIM para igualar `Plantilla.html` (grafito oscuro plano + dorado `#e6c35c`, fuente Atkinson Hyperlegible, barra `mim-barra`, filas en biblioteca, cajón `mim-ajustes`, lienzo `mim-reloj` con cielo estrellado y pulsación larga para eliminar).
+- Cambios: `index.html`, `src/index.css`, `src/components/PanelSuperior.tsx`, `src/components/OpcionesDrawer.tsx`, `src/components/LienzoOrbital.tsx`, `src/utils/pulsacionLarga.ts`, `src/App.tsx`, `docs/02-MAPA-DE-ARCHIVOS.md`.
+- Verificación: `npx tsc --noEmit` OK, `npm run lint` OK (0 errores, 1 aviso preexistente en `ConfirmModal.tsx`), `npm test` OK (7 archivos, 26 pruebas).
+- Pendiente: Revisión visual en `npm run dev` por el usuario; confirmar si se mantienen o eliminan los archivos sin usar (`ControlesLienzo.tsx`, `FondoBotanicoSvg.tsx`, `useOrbitaSuave.ts`) y si desea cambiar las escalas a 50–300%.
+
+
+### 2026-12-27 15:02
+- Modelo: Gemini Helium (Medium)
+- Tarea: Corregir desfase de planetas al reordenar en el sistema solar y aclarar/añadir navegación entre momentos en el inspector.
+- Cambios: `src/components/LienzoOrbital.tsx`, `src/components/inspector/EditorPlaneta.tsx`, `src/components/InspectorContextual.tsx`, `src/App.tsx`.
+- Verificación: `npx tsc --noEmit` OK, `npm run lint` OK (0 errores, 1 aviso preexistente en `ConfirmModal.tsx`), `npm test` OK (7 archivos, 26 pruebas).
+- Pendiente: Confirmar visualmente en `npm run dev`.
+
+
+### 2026-12-27 15:08
+- Modelo: Gemini Helium (Medium)
+- Tarea: Reemplazar la pausa brusca al pasar el cursor por una desaceleración suave progresiva según la cercanía del mouse al centro del sistema solar.
+- Cambios: `src/components/useVelocidadPorCercania.ts`, `src/components/LienzoOrbital.tsx`, `src/index.css`, `docs/02-MAPA-DE-ARCHIVOS.md`.
+- Verificación: `npx tsc --noEmit` OK, `npm run lint` OK (0 errores, 1 aviso preexistente en `ConfirmModal.tsx`), `npm test` OK (7 archivos, 26 pruebas).
+- Pendiente: Revisión visual en `npm run dev`.

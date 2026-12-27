@@ -31,6 +31,7 @@
 - `errores.ts` — `obtenerMensajeError` para formateo consistente de excepciones.
 - `portapapeles.ts` — Helper para copiar texto al portapapeles.
 - `archivosJson.ts` — Descarga y lectura de archivos JSON en el navegador.
+- `pulsacionLarga.ts` — Exige mantener presionado 900 ms (`mim-manteniendo`) en botones de eliminar.
 
 ## Componentes visuales (`src/components/`)
 - `ConfirmModal.tsx` — Proveedor y hook `useConfirmarAccion` (reemplaza `window.confirm`).
@@ -39,7 +40,8 @@
 - `OpcionesDrawer.tsx` — Panel lateral flotante de opciones (temas pastel, escala de interfaz e importación/exportación JSON).
 - `IndicadorExposicion.tsx` — Medidor interactivo de aprendizaje activo vs. exposición docente `[ADQ]` con explicación desplegable.
 - `PanelSuperior.tsx` — Barra superior limpia con navegación volver a lista, indicadores en vivo y botón de opciones.
-- `LienzoOrbital.tsx` — Jardín orbital SVG de 3 anillos botánicos (Semilla, Raíces, Floración y Resiliencia).
+- `LienzoOrbital.tsx` — Sistema solar minimalista SVG con cielo estrellado CSS, órbitas animadas y botón `+ Añadir momento`.
+- `useVelocidadPorCercania.ts` — Animación orbital `requestAnimationFrame` que desacelera suavemente según la cercanía del cursor al centro.
 - `useOrbitaSuave.ts` — Motor de animación orbital `requestAnimationFrame` basado en refs sin re-renders por frame.
 - `FondoBotanicoSvg.tsx` — Leyenda de anillos, gradientes, motas de polen y anillos concéntricos SVG.
 - `ControlesLienzo.tsx` — Barra flotante para pausar, ajustar ritmo y añadir momentos al Anillo 2.

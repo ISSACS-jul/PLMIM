@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Trash2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Trash2 } from 'lucide-react';
 import { CATALOGO_LAURILLARD, LISTA_CODIGOS_LAURILLARD } from '../../data/catalogos';
 import type { CodigoLaurillard, PlanetaMomento } from '../../types/planeacion';
 
@@ -7,6 +7,7 @@ interface PropiedadesEditorPlaneta {
   indice: number;
   total: number;
   onCambiar: (cambios: Partial<PlanetaMomento>) => void;
+  onNavegar?: (direccion: 'anterior' | 'siguiente') => void;
   onReordenar: (direccion: 'izquierda' | 'derecha') => void;
   onEliminar: () => void;
 }
@@ -18,6 +19,7 @@ export function EditorPlaneta({
   indice,
   total,
   onCambiar,
+  onNavegar,
   onReordenar,
   onEliminar,
 }: PropiedadesEditorPlaneta) {
@@ -25,17 +27,45 @@ export function EditorPlaneta({
 
   return (
     <div className="space-y-3.5">
-      <div className="flex items-center justify-between gap-2 rounded-lg border border-tema-borde bg-tema-fondo/60 px-2.5 py-2">
-        <span className="text-[11px] font-semibold text-tema-botanico">
-          Momento {indice + 1} de {total}
-        </span>
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-tema-borde bg-tema-fondo/60 px-2.5 py-2">
         <div className="flex items-center gap-1">
+          {onNavegar && (
+            <button
+              type="button"
+              disabled={total <= 1}
+              onClick={() => onNavegar('anterior')}
+              className="rounded p-1 text-tema-suave hover:bg-slate-800 disabled:opacity-30"
+              title="Momento anterior"
+              aria-label="Ir al momento anterior"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+            </button>
+          )}
+          <span className="text-[11px] font-semibold text-tema-botanico">
+            Momento {indice + 1} de {total}
+          </span>
+          {onNavegar && (
+            <button
+              type="button"
+              disabled={total <= 1}
+              onClick={() => onNavegar('siguiente')}
+              className="rounded p-1 text-tema-suave hover:bg-slate-800 disabled:opacity-30"
+              title="Momento siguiente"
+              aria-label="Ir al momento siguiente"
+            >
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+          )}
+        </div>
+        <div className="flex items-center gap-1">
+          <span className="mr-0.5 text-[10px] text-tema-suave">Orden:</span>
           <button
             type="button"
             disabled={indice === 0}
             onClick={() => onReordenar('izquierda')}
             className="rounded p-1 text-tema-suave hover:bg-slate-800 disabled:opacity-30"
-            title="Mover antes"
+            title="Mover este momento antes"
+            aria-label="Mover este momento antes"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
           </button>
@@ -44,7 +74,8 @@ export function EditorPlaneta({
             disabled={indice === total - 1}
             onClick={() => onReordenar('derecha')}
             className="rounded p-1 text-tema-suave hover:bg-slate-800 disabled:opacity-30"
-            title="Mover después"
+            title="Mover este momento después"
+            aria-label="Mover este momento después"
           >
             <ArrowRight className="h-3.5 w-3.5" />
           </button>

@@ -26,6 +26,7 @@ interface PropiedadesInspector {
   onCambiarDua: (cambios: Partial<SateliteDua>) => void;
   onCambiarContingencia: (cambios: Partial<AsteroidesContingencia>) => void;
   onCambiarPlaneta: (id: string, cambios: Partial<PlanetaMomento>) => void;
+  onSeleccionarPlaneta?: (id: string) => void;
   onReordenarPlaneta: (id: string, direccion: 'izquierda' | 'derecha') => void;
   onEliminarPlaneta: (id: string) => void;
 }
@@ -81,6 +82,24 @@ function renderizarIcono(tipo: TipoNodoSeleccionado) {
   return <Compass className="h-4 w-4 text-tema-botanico" />;
 }
 
+function crearNavegadorPlaneta(
+  planeacion: PlaneacionOrbital,
+  indiceActual: number,
+  onSeleccionarPlaneta?: (id: string) => void,
+): ((direccion: 'anterior' | 'siguiente') => void) | undefined {
+  if (!onSeleccionarPlaneta) {
+    return undefined;
+  }
+  return (direccion) => {
+    const total = planeacion.planetas.length;
+    const destino =
+      direccion === 'anterior'
+        ? (indiceActual - 1 + total) % total
+        : (indiceActual + 1) % total;
+    onSeleccionarPlaneta(planeacion.planetas[destino].id);
+  };
+}
+
 export function InspectorContextual(props: PropiedadesInspector) {
   const { planeacion, seleccion } = props;
   const info = ENCABEZADOS[seleccion.tipo];
@@ -121,17 +140,21 @@ export function InspectorContextual(props: PropiedadesInspector) {
             onCambiar={props.onCambiarContingencia}
           />
         );
-      case 'planeta':
+      case 'planeta': {
+        const indiceActual = indicePlaneta >= 0 ? indicePlaneta : 0;
+        const navegar = crearNavegadorPlaneta(planeacion, indiceActual, props.onSeleccionarPlaneta);
         return (
           <EditorPlaneta
             planeta={planetaActivo}
-            indice={indicePlaneta >= 0 ? indicePlaneta : 0}
+            indice={indiceActual}
             total={planeacion.planetas.length}
             onCambiar={(cambios) => props.onCambiarPlaneta(planetaActivo.id, cambios)}
+            onNavegar={navegar}
             onReordenar={(dir) => props.onReordenarPlaneta(planetaActivo.id, dir)}
             onEliminar={() => props.onEliminarPlaneta(planetaActivo.id)}
           />
         );
+      }
     }
   };
 
